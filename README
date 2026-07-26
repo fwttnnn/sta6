@@ -1,7 +1,8 @@
 sta6
 ====
 
-static site generator (bundler)
+Tiny static site generator that turns `pages/*.lisp` into
+`build/*.html`, with dynamic routing.
 
 Installation
 ------------
@@ -19,4 +20,4 @@ Documentation
 
 The documentation for sta6 can be found in:
 
-    sta6.vercel.app/
+    https://sta6.vercel.app/
