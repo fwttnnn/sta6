@@ -7,7 +7,7 @@ Tiny static site generator that turns `pages/*.lisp` into
 Installation
 ------------
 
-Currently, you only install sta6 locally:
+Currently, you can only install sta6 locally:
 
     git clone https://github.com/fwttnnn/sta6
   
