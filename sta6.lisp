@@ -70,8 +70,8 @@
                                                                                     (butlast dirs)
                                                                                     dirs)
                                                                                 (append args (list route))))
-                                                                  :name "index"
-                                                                  :type "html")
+                                                     :name "index"
+                                                     :type "html")
                                       (symbol-function symbol-render)
                                       (append args (list route)))))
                            (if saved-routes
