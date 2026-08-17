@@ -16,7 +16,25 @@ If your site requires richer client-side interactions (i.e., DOM manipulation), 
   - [React](https://react.dev/)
   - [Vue](https://vuejs.org/)
 
+But that's beside point.
+
 You can create `layouts`, and `components` (example: [sta6/docs](https://github.com/fwttnnn/sta6/tree/master/docs/src)). Basically, `sta6` tries to do what `Next.js` is capable of.
+
+## Example
+
+An index page (i.e., `src/pages/page.lisp`) should look like:
+
+```
+(defpackage #:pages/page
+  (:use #:cl)
+  (:export #:render))
+
+(defun pages/page:render ()
+  (sta6:html5
+    (:p "hello, from sta6!")))
+```
+
+This will render into `build/index.html`, see [quickstart](/docs/quickstart) for a more complete example.
 
 ## Why bother using `sta6`?
 
