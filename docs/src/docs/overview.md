@@ -16,7 +16,7 @@ If your site requires richer client-side interactions (i.e., DOM manipulation), 
   - [React](https://react.dev/)
   - [Vue](https://vuejs.org/)
 
-But that's beside point.
+But that's beside the point.
 
 You can create `layouts`, and `components` (example: [sta6/docs](https://github.com/fwttnnn/sta6/tree/master/docs/src)). Basically, `sta6` tries to do what `Next.js` is capable of.
 
