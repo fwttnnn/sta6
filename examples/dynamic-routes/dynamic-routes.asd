@@ -2,9 +2,9 @@
   :depends-on ("sta6")
   :serial t
   :components ((:file "data/posts")
-               (:file "src/pages/blog/+year+/+slug+/page")
-               (:file "src/pages/blog/+year+/page")
-               (:file "src/pages/page")
+               (:file "pages/blog/+year+/+slug+/page")
+               (:file "pages/blog/+year+/page")
+               (:file "pages/page")
                ;; NOTE: make sure the entry point
                ;;       is the last one that's loaded.
                (:file "dynamic-routes")))

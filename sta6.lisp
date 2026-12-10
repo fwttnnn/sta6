@@ -20,8 +20,9 @@
     (mapcan #'sta6:walk
             (uiop:subdirectories dir))))
 
-(defun sta6:build ()
-  (let ((root (uiop:ensure-directory-pathname (truename "src/pages/"))))
+(defun sta6:build (&optional root)
+  (let ((root (uiop:ensure-directory-pathname
+                (truename (format nil "~a/pages/" (or root "."))))))
     (flet ((extract-package-name (filepath)
              (let* ((file-dirs (rest (pathname-directory filepath)))
                     (base-dirs (rest (pathname-directory root)))
