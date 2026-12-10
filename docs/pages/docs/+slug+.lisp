@@ -4,7 +4,7 @@
            #:render))
 
 (defun pages/docs/+slug+:routes ()
-  (let ((root (truename "src/docs/")))
+  (let ((root (truename "docs/")))
     (mapcar
       (lambda (path)
         (namestring
@@ -16,7 +16,7 @@
 (defun pages/docs/+slug+:render (slug)
   (layouts/main:html5
     (let* ((path (merge-pathnames (format nil "~a.md" slug)
-                                  (uiop:ensure-directory-pathname (truename "src/docs/"))))
+                                  (uiop:ensure-directory-pathname (truename "docs/"))))
            (file (uiop:read-file-string path)))
       (:raw
         (with-output-to-string (out)

@@ -28,4 +28,4 @@ sbcl --noinform \
      --eval '(ql:quickload :docs)' \
      --eval '(docs:main)'
 
-cp -r src/styles build/
+cp -r styles/ build/

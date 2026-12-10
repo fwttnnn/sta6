@@ -5,7 +5,7 @@
 (defun components/links:render ()
   (sta6:html
     (:ul
-      (let* ((root (truename "src/docs/"))
+      (let* ((root (truename "docs/"))
              (docs (mapcar (lambda (path)
                              (namestring
                                (make-pathname

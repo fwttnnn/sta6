@@ -4,4 +4,4 @@
 
 (defun docs:main ()
   (setf 3bmd-code-blocks:*code-blocks* t)
-  (sta6:build "src"))
+  (sta6:build))

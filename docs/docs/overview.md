@@ -22,7 +22,7 @@ You can create `layouts`, and `components` (example: [sta6/docs](https://github.
 
 ## Example
 
-An index page (i.e., `src/pages/page.lisp`) should look like:
+An index page (i.e., `pages/page.lisp`) should look like:
 
 ```
 (defpackage #:pages/page

@@ -32,14 +32,14 @@ The minimal entry point should call `sta6:build`. Here is `app.lisp`:
   (sta6:build))
 ```
 
-The contents are located in `src/pages`.
+The contents are located in `pages/`.
 
 Each page should:
 
-  - Define a package whose name matches its path (e.g., the page `src/pages/page.lisp` should define the package `pages/page`).
+  - Define a package whose name matches its path (e.g., the page `pages/page.lisp` should define the package `pages/page`).
   - Export a function named `render`, which is the entry point used by sta6 to generate HTML.
 
-Create your homepage at `src/pages/page.lisp`:
+Create your homepage at `pages/page.lisp`:
 
 ```
 (defpackage #:pages/page

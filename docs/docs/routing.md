@@ -3,17 +3,17 @@
 `sta6` follows a file-based routing system:
 
 ```text
-src/pages/
-  page.lisp       -> /
-  about.lisp      -> /about
+pages/
+  page.lisp    -> /
+  about.lisp   -> /about
   blog/
-    posts.lisp    -> /blog/posts
+    posts.lisp -> /blog/posts
 ```
 
 You can also do dynamic routing:
 
 ```text
-src/pages/
+pages/
   blog/
     +slug+/
       page.lisp -> /blog/<slug>
@@ -22,7 +22,7 @@ src/pages/
 Or, name a file as `+slug+`:
 
 ```text
-src/pages/
+pages/
   blog/
     +slug+.lisp -> /blog/<slug>
 ```
