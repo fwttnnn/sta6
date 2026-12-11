@@ -3,6 +3,7 @@
   (:export #:spit
            #:walk
            #:build
+           #:watch
            #:html
            #:html5))
 
@@ -93,6 +94,42 @@
                            (recurse sub-dir (append args (list route))))
                          (recurse sub-dir args))))))
         (recurse root '())))))
+
+
+;; TODO: devs should (can just) not pass the system name,
+;;       i'm still thinking on how best to find it automatially.
+(defun sta6:watch (system &optional root &key (interval 0.5))
+  (labels ((find-lisp-files (directory)
+             (append (remove-if-not (lambda (file) (equal (pathname-type file) "lisp"))
+                                    (uiop:directory-files directory))
+                     (mapcan #'find-lisp-files (uiop:subdirectories directory))))
+           (file-snapshot (directories)
+             (let ((snapshot (make-hash-table :test #'equal)))
+               (dolist (directory directories)
+                 (dolist (file (find-lisp-files directory))
+                   (setf (gethash (namestring file) snapshot)
+                         (file-write-date file))))
+               snapshot))
+           (reload-system-files (system)
+             (dolist (component (asdf:component-children (asdf:find-system system)))
+               (when (typep component 'asdf:cl-source-file)
+                 (load (asdf:component-pathname component))))))
+    (let* ((directories '("./"))
+           (previous (file-snapshot directories)))
+      (format t "[sta6 ::] watching~%")
+      (loop
+        (sleep interval)
+        (let ((current (file-snapshot directories)))
+          (unless (equalp previous current)
+            (format t "[sta6 (~a) ::] re-build~%" system)
+            (handler-case
+              (progn
+                (reload-system-files system)
+                (sta6:build root))
+              (error (e)
+                (format t "~&[sta6 (~a) ::] ~a~%" system e)))
+            (format t "[sta6 (~a) ::] done~%" system)
+            (setf previous current)))))))
 
 (defmacro sta6:html (&rest tags)
   `(spinneret:with-html
