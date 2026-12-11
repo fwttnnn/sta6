@@ -14,7 +14,7 @@
       (sta6:walk root))))
 
 (defun pages/docs/+slug+:render (slug)
-  (layouts/main:html5
+  (layouts/default:html5
     (let* ((path (merge-pathnames (format nil "~a.md" slug)
                                   (uiop:ensure-directory-pathname (truename "docs/"))))
            (file (uiop:read-file-string path)))

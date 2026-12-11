@@ -3,7 +3,7 @@
   (:export #:render))
 
 (defun pages/important:render ()
-  (layouts/main:html5
+  (layouts/default:html5
     (:h1 "Important Notes")
     (:p "as of the current build, " (:code "sta6") " is in it's BETA stage.")
     (:p (:code "sta6") " starts as a bundler for my personal page " (:a :href "https://fwttnnn.vercel.app/" :target "_blank" "fwttnnn.com") ", and it's currently in a slow and/or heavy development, so expect API-breaking changes.")
