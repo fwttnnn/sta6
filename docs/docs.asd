@@ -1,7 +1,8 @@
 (asdf:defsystem "docs"
   :depends-on ("sta6" "3bmd" "3bmd-ext-code-blocks")
   :serial t
-  :components ((:file "components/links")
+  :components ((:file "utils/markdown")
+               (:file "components/links")
                (:file "layouts/default")
                (:file "layouts/main")
                (:file "pages/docs/+slug+")

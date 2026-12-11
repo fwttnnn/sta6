@@ -1,4 +1,7 @@
-# What is `sta6`?
+---
+(:title "What is `sta6`?"
+ :tags ())
+---
 
 `sta6`: sta(six), static.
 

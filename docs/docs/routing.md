@@ -1,4 +1,7 @@
-# Routing
+---
+(:title "Routing"
+ :tags ())
+---
 
 `sta6` follows a file-based routing system:
 

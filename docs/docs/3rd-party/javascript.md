@@ -1,4 +1,7 @@
-# JavaScript
+---
+(:title "JavaScript"
+ :tags ())
+---
 
 `sta6` does not bundle JavaScript automatically into the `build/` directory (might change in the future), thus you need to copy out `*.js` files into the `build/` directory manually (e.g., `cp script/*.js build/`).
 

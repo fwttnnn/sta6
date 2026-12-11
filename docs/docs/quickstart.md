@@ -1,4 +1,7 @@
-# Quickstart
+---
+(:title "Quickstart"
+ :tags ()))
+---
 
 To get started, install the latest version of sta6 from Quicklisp:
 

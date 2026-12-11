@@ -1,4 +1,7 @@
-# Markdown
+---
+(:title "Markdown"
+ :tags ())
+---
 
 `sta6` does not bundle markdown libraries by default. You have to use an external `.md` parser, available options:
 
