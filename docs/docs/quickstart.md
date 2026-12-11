@@ -21,7 +21,8 @@ Next, define your system by creating a file called `app.asd` with the following 
 ```
 (asdf:defsystem "app"
   :depends-on ("sta6")
-  :components ((:file "app")))
+  :components ((:file "pages/page")
+               (:file "app")))
 ```
 
 The minimal entry point should call `sta6:build`. Here is `app.lisp`:
