@@ -57,12 +57,12 @@
                             (pkg (find-package (string-upcase (concatenate 'string "pages/" pkg-name))))
                             (dirs (uiop:split-string pkg-name :separator "/"))
                             (filename (car (last dirs)))
-                            (symbol-routes (find-symbol "ROUTES" pkg))
-                            (symbol-render (find-symbol "RENDER" pkg)))
+                            (symbol-function-routes (find-symbol "ROUTES" pkg))
+                            (symbol-function-render (find-symbol "RENDER" pkg)))
                        ;; TODO: check if parent is a dynamic slug
-                       (if symbol-routes
+                       (if symbol-function-routes
                            (progn
-                             (setf saved-routes (apply (symbol-function symbol-routes) args))
+                             (setf saved-routes (apply (symbol-function symbol-function-routes) args))
                              (dolist (route saved-routes)
                                (apply #'sta6:spit
                                       (make-pathname :directory `(:relative "build"
@@ -73,19 +73,19 @@
                                                                                 (append args (list route))))
                                                      :name "index"
                                                      :type "html")
-                                      (symbol-function symbol-render)
+                                      (symbol-function symbol-function-render)
                                       (append args (list route)))))
                            (if saved-routes
                              (dolist (route saved-routes)
                                (apply #'sta6:spit
                                       (make-pathname :directory `(:relative "build" ,@(replace-dynamic-route (butlast dirs) (append args (list route))) ,filename) :name "index" :type "html")
-                                      (symbol-function symbol-render)
+                                      (symbol-function symbol-function-render)
                                       (append args (list route))))
                              (apply #'sta6:spit
                                     (cond ((string= filename "404")  (make-pathname :directory '(:relative "build") :name "404" :type "html"))
                                           ((string= filename "page") (make-pathname :directory `(:relative "build" ,@(butlast dirs)) :name "index" :type "html"))
                                           (t                         (make-pathname :directory `(:relative "build" ,@(butlast dirs) ,filename) :name "index" :type "html")))
-                                    (symbol-function symbol-render)
+                                    (symbol-function symbol-function-render)
                                     args)))))
                    (dolist (sub-dir (uiop:subdirectories dir))
                      (if saved-routes
