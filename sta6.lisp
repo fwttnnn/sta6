@@ -1,7 +1,6 @@
 (defpackage #:sta6
   (:use #:cl)
   (:export #:spit
-           #:walk
            #:build
            #:watch
            #:html
@@ -15,12 +14,6 @@
     (let ((*standard-output* out))
       (apply fn args))))
   
-(defun sta6:walk (dir)
-  (append
-    (uiop:directory-files dir)
-    (mapcan #'sta6:walk
-            (uiop:subdirectories dir))))
-
 (defun sta6:build (&optional root)
   (let ((root (uiop:ensure-directory-pathname
                 (truename (format nil "~a/pages/" (or root "."))))))
@@ -95,37 +88,89 @@
                          (recurse sub-dir args))))))
         (recurse root '())))))
 
+(defun time-it (label thunk)
+  (let ((start (get-internal-real-time)))
+    (unwind-protect
+         (funcall thunk)
+      (format t "[sta6 (~a) ::]: ~,3f seconds~%"
+              label
+              (/ (- (get-internal-real-time) start)
+                 (float internal-time-units-per-second))))))
+
+(defun walk (dir)
+  (append
+    (uiop:directory-files dir)
+    (mapcan #'walk
+            (uiop:subdirectories dir))))
 
 ;; TODO: devs should (can just) not pass the system name,
 ;;       i'm still thinking on how best to find it automatially.
-(defun sta6:watch (system &optional root &key (interval 0.5))
+(defun sta6:watch (system &key root
+                               (directories '()))
   (labels ((find-lisp-files (directory)
              (append (remove-if-not (lambda (file) (equal (pathname-type file) "lisp"))
                                     (uiop:directory-files directory))
                      (mapcan #'find-lisp-files (uiop:subdirectories directory))))
+           (find-changed-files (previous current)
+             (let ((changed '()))
+               (maphash
+                 (lambda (file write-date)
+                   (unless (eql write-date (gethash file previous))
+                     (push file changed)))
+                 current)
+               (nreverse changed)))
+           ;; TODO(priority): slow.
            (file-snapshot (directories)
              (let ((snapshot (make-hash-table :test #'equal)))
                (dolist (directory directories)
-                 (dolist (file (find-lisp-files directory))
-                   (setf (gethash (namestring file) snapshot)
-                         (file-write-date file))))
+                 ;; TODO: this works, but it's ugly
+                 (dolist (file (if (string= directory "./")
+                                   (find-lisp-files directory)
+                                   (remove-if (lambda (f) (equal (pathname-type f) "lisp")) (walk directory))))
+                   (let ((write-date (ignore-errors (file-write-date file))))
+                     (when write-date
+                       (setf (gethash (namestring file) snapshot)
+                             write-date)))))
                snapshot))
-           (reload-system-files (system)
+           (reload-system-files-000 (system)
              (dolist (component (asdf:component-children (asdf:find-system system)))
                (when (typep component 'asdf:cl-source-file)
-                 (load (asdf:component-pathname component))))))
-    (let* ((directories '("./"))
+                 (load (asdf:component-pathname component)))))
+           (recompile-system-files (system)
+             (let ((asdf:*compile-file-warnings-behaviour* :warn)
+                   (asdf:*compile-file-failure-behaviour* :warn))
+               (asdf:compile-system system)))
+           (reload-system-files (system)
+             (let ((asdf:*compile-file-warnings-behaviour* :warn)
+                   (asdf:*compile-file-failure-behaviour* :warn))
+               (asdf:load-system system))))
+    (let* ((directories (append directories '("./")))
            (previous (file-snapshot directories)))
-      (format t "[sta6 ::] watching~%")
+      (format t "[sta6 (~a) ::] watching~%" system)
       (loop
-        (sleep interval)
         (let ((current (file-snapshot directories)))
           (unless (equalp previous current)
             (format t "[sta6 (~a) ::] re-build~%" system)
             (handler-case
               (progn
-                (reload-system-files system)
-                (sta6:build root))
+                ;; (time-it "watch@compile"
+                ;;   (lambda ()
+                ;;     (recompile-system-files system)))
+                ;; (time-it "watch@load/asdf"
+                ;;   (lambda ()
+                ;;     (reload-system-files system)))
+                ;;(time-it "watch@load/asdf::manual"
+                ;;  (lambda ()
+                ;;    (reload-system-files-000 system))
+                (time-it "watch@load"
+                  (lambda ()
+                    (dolist (file (find-changed-files previous current))
+                      (when (equal (pathname-type file) "lisp")
+                        (load file)))))
+                (time-it "watch@build"
+                  (lambda ()
+                    ;; TODO: the fastest/dumbest re-build in existance.
+                    (sta6:build root))))
               (error (e)
                 (format t "~&[sta6 (~a) ::] ~a~%" system e)))
             (format t "[sta6 (~a) ::] done~%" system)
