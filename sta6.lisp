@@ -92,7 +92,7 @@
   (let ((start (get-internal-real-time)))
     (unwind-protect
          (funcall thunk)
-      (format t "[sta6 (~a) ::]: ~,3f seconds~%"
+      (format t "[sta6 (~a) ::] ~,3f seconds~%"
               label
               (/ (- (get-internal-real-time) start)
                  (float internal-time-units-per-second))))))
