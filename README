@@ -13,7 +13,8 @@ Currently, you can only install sta6 locally:
   
 Link the cloned repo into quicklisp registry:
 
-    ln -s "$(pwd)/sta6" ~/quicklisp/local-projects
+    cd sta6/
+    ln -s "$(pwd)" ~/quicklisp/local-projects
 
 Documentation
 -------------
