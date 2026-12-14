@@ -218,8 +218,7 @@
            (spinneret:*html-style* :tree)
            (*print-pretty* nil))
        (format t "<!DOCTYPE html>~%")
-       (format t "~a~%"
-               (spinneret:with-html-string
-                 (:html
-                  (:head ,@head)
-                  (:body ,@(nreverse body))))))))
+       (format t "~a~%" (spinneret:with-html-string
+                          (:html
+                            (:head ,@head)
+                            (:body ,@(nreverse body))))))))
